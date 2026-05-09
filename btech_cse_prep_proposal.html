@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preparatory Programming Classes — BTech CSE | 5-Week C Language Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a2e;
+    --ink2: #3a3a5c;
+    --ink3: #6b6b8a;
+    --surface: #f8f7f4;
+    --card: #ffffff;
+    --accent: #c44b2b;
+    --accent2: #e8a030;
+    --teal: #1e7a6e;
+    --teal-light: #e8f5f3;
+    --accent-light: #fdf0eb;
+    --amber-light: #fdf6e8;
+    --border: rgba(26,26,46,0.12);
+    --border-light: rgba(26,26,46,0.06);
+    --code-bg: #1a1a2e;
+    --code-text: #a8d8b8;
+    --shadow: 0 2px 20px rgba(26,26,46,0.08);
+    --shadow-lg: 0 8px 40px rgba(26,26,46,0.13);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ===== COVER ===== */
+  .cover {
+    background: var(--ink);
+    color: white;
+    padding: 80px 60px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,75,43,0.25) 0%, transparent 70%);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 100px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(30,122,110,0.2) 0%, transparent 70%);
+  }
+  .cover-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 24px;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 54px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    position: relative; z-index: 1;
+  }
+  .cover h1 span { color: var(--accent2); }
+  .cover-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.65);
+    max-width: 580px;
+    margin-bottom: 48px;
+    position: relative; z-index: 1;
+  }
+  .cover-stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .cover-stat { }
+  .cover-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--accent2);
+    line-height: 1;
+  }
+  .cover-stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+  .cover-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.15);
+    align-self: stretch;
+  }
+
+  /* ===== LAYOUT ===== */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 40px; }
+  .section { padding: 60px 0; }
+  .section + .section { border-top: 1px solid var(--border-light); }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 20px;
+    line-height: 1.25;
+  }
+  .section-body {
+    color: var(--ink2);
+    font-size: 15px;
+    line-height: 1.75;
+    max-width: 720px;
+  }
+
+  /* ===== INFO GRID ===== */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .info-card-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .info-card-icon.orange { background: var(--accent-light); }
+  .info-card-icon.teal { background: var(--teal-light); }
+  .info-card-icon.amber { background: var(--amber-light); }
+  .info-card-label { font-size: 11px; color: var(--ink3); letter-spacing: 0.5px; margin-bottom: 4px; text-transform: uppercase; }
+  .info-card-value { font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+
+  /* ===== BATCH VISUAL ===== */
+  .batch-visual {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-top: 32px;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .batch-dots {
+    display: grid;
+    grid-template-columns: repeat(10, 20px);
+    gap: 6px;
+  }
+  .batch-dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--teal);
+    opacity: 0.85;
+  }
+  .batch-dot.muted { opacity: 0.15; background: var(--ink3); }
+  .batch-info { flex: 1; min-width: 200px; }
+  .batch-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .batch-info p { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+
+  /* ===== SCHEDULE ===== */
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .schedule-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    display: flex;
+    gap: 16px;
+  }
+  .schedule-time-block {
+    width: 4px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    align-self: stretch;
+  }
+  .schedule-time-block.morning { background: var(--accent2); }
+  .schedule-time-block.evening { background: var(--teal); }
+  .schedule-info label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--ink3); }
+  .schedule-info h4 { font-size: 16px; font-weight: 600; margin: 4px 0 2px; }
+  .schedule-info p { font-size: 13px; color: var(--ink3); }
+
+  /* ===== WEEK CARDS ===== */
+  .week-nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .week-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink3);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .week-btn.active, .week-btn:hover {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+
+  .week-panel { display: none; }
+  .week-panel.active { display: block; }
+
+  .week-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .week-badge {
+    display: inline-block;
+    background: var(--ink);
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .week-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .week-goal {
+    font-size: 13px;
+    color: var(--ink3);
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .week-topics {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-self: flex-start;
+  }
+  .topic-tag {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px solid rgba(196,75,43,0.15);
+  }
+
+  /* Day card */
+  .day-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .day-card-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .day-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+  .day-dot.morning { background: var(--accent2); }
+  .day-dot.evening { background: var(--teal); }
+  .day-card-header h4 {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--ink);
+  }
+  .day-card-header span { font-size: 12px; color: var(--ink3); margin-left: auto; }
+  .day-card-body { padding: 16px 20px; }
+
+  .topic-section { margin-bottom: 14px; }
+  .topic-section:last-child { margin-bottom: 0; }
+  .topic-section-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--ink3);
+    margin-bottom: 6px;
+    font-family: 'DM Mono', monospace;
+  }
+  .topic-section-content { font-size: 13.5px; color: var(--ink2); line-height: 1.55; }
+
+  /* Problems */
+  .problems-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .problems-section-header {
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .problems-section-header h4 { font-size: 14px; font-weight: 600; }
+  .ps-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    margin-left: auto;
+  }
+  .ps-badge.in-class { background: var(--teal-light); color: var(--teal); }
+  .ps-badge.homework { background: var(--amber-light); color: #8a5f10; }
+  .problems-list { padding: 14px 22px; display: flex; flex-direction: column; gap: 10px; }
+  .problem-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-light);
+    background: var(--surface);
+    transition: background 0.15s;
+  }
+  .problem-item:hover { background: #f0eeea; }
+  .problem-platform {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .plat-lc { background: #fff7ed; color: #c55a11; border: 1px solid rgba(197,90,17,0.2); }
+  .plat-cc { background: #fffbf0; color: #8b6914; border: 1px solid rgba(139,105,20,0.2); }
+  .plat-hr { background: #edfdf5; color: #166534; border: 1px solid rgba(22,101,52,0.2); }
+  .problem-info { flex: 1; }
+  .problem-name { font-size: 13.5px; font-weight: 500; color: var(--ink); line-height: 1.3; }
+  .problem-desc { font-size: 12px; color: var(--ink3); margin-top: 2px; line-height: 1.4; }
+  .diff-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .diff-easy { background: #dcfce7; color: #166534; }
+  .diff-med { background: #fef9c3; color: #854d0e; }
+  .diff-hard { background: #fee2e2; color: #991b1b; }
+
+  /* Footer */
+  .footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    padding: 40px 60px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 60px;
+  }
+  .footer strong { color: white; }
+
+  /* Outcomes */
+  .outcome-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .outcome-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .outcome-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .outcome-label { font-size: 13px; color: var(--ink3); margin-top: 6px; }
+
+  /* Code snippet */
+  .code-block {
+    background: var(--code-bg);
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--code-text);
+    line-height: 1.7;
+    margin: 10px 0 4px;
+    overflow-x: auto;
+  }
+  .code-comment { color: #5a7a6a; }
+  .code-keyword { color: #c792ea; }
+  .code-string { color: #c3e88d; }
+  .code-fn { color: #82aaff; }
+
+  /* Progress bar */
+  .week-progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 32px;
+  }
+  .week-progress-step {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+  .week-progress-step.done { background: var(--teal); }
+  .week-progress-step.active { background: var(--accent); }
+
+  @media (max-width: 640px) {
+    .cover { padding: 50px 28px; }
+    .container { padding: 0 20px; }
+    .day-grid { grid-template-columns: 1fr; }
+    .schedule-grid { grid-template-columns: 1fr; }
+    .cover-stats { gap: 24px; }
+    .footer { padding: 30px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <div class="container">
+    <div class="cover-label">Academic Proposal · BTech CSE · 2025–26</div>
+    <h1>Preparatory<br>Programming Classes<br><span>in C Language</span></h1>
+    <p class="cover-sub">A structured 5-week intervention for BTech CSE students with below-average marks in programming — designed to build foundational problem-solving skills through scenario-based coding practice.</p>
+    <div class="cover-stats">
+      <div class="cover-stat">
+        <div class="cover-stat-num">1,200</div>
+        <div class="cover-stat-label">Total students enrolled</div>
+      </div>
+      <div class="cover-divider"></div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">40</div>
+        <div class="cover-stat-label">Batches of 30 students</div>
+      </div>
+      <div class="cover-divider"></div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">4 hrs</div>
+        <div class="cover-stat-label">Daily — morning + evening</div>
+      </div>
+      <div class="cover-divider"></div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">5 wks</div>
+        <div class="cover-stat-label">Focused C language plan</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="container">
+  <div class="section">
+    <div class="section-label">01 — Overview</div>
+    <h2 class="section-title">Program Structure & Rationale</h2>
+    <p class="section-body">
+      This proposal outlines a preparatory class program aimed at BTech CSE students who scored below satisfactory marks in core programming subjects. The primary objective is not to re-teach theory, but to develop <strong>practical problem-solving ability</strong> through real-world, scenario-based problems modelled after competitive programming platforms such as LeetCode, CodeChef, and HackerRank.
+    </p>
+    <p class="section-body" style="margin-top:14px;">
+      Classes run twice daily — a 2-hour morning session and a 2-hour evening session — over five weeks. Each session is structured around a specific C language topic with in-class solved problems and post-class practice assignments. Students are expected to submit all assignment solutions for weekly review.
+    </p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-icon orange">🎯</div>
+        <div class="info-card-label">Primary Objective</div>
+        <div class="info-card-value">Improve problem-solving in C</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon teal">📋</div>
+        <div class="info-card-label">Student Pool</div>
+        <div class="info-card-value">Low-scorers in Programming I/II</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon amber">🏗️</div>
+        <div class="info-card-label">Language Focus</div>
+        <div class="info-card-value">C Language only (all 5 weeks)</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon orange">⚡</div>
+        <div class="info-card-label">Teaching Method</div>
+        <div class="info-card-value">Scenario-based + live coding</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon teal">📊</div>
+        <div class="info-card-label">Assessment</div>
+        <div class="info-card-value">Weekly mini-contest + review</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon amber">🏁</div>
+        <div class="info-card-label">End Goal</div>
+        <div class="info-card-value">Clear internal re-assessment</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGISTICS -->
+  <div class="section">
+    <div class="section-label">02 — Logistics</div>
+    <h2 class="section-title">Batch & Schedule Planning</h2>
+    <p class="section-body">With 1,200 students and batches of 30 each, a total of <strong>40 batches</strong> will be formed. Each batch runs the same 5-week curriculum. Labs/classrooms with a computer per student are required. The morning session (10 AM–12 PM) is instructor-led theory + live coding; the afternoon session (1–3 PM) is hands-on problem solving with instructor support.</p>
+
+    <div style="margin-top:28px">
+      <div class="batch-visual">
+        <div>
+          <div style="font-size:12px;color:var(--ink3);margin-bottom:10px;font-family:'DM Mono',monospace;letter-spacing:1px;text-transform:uppercase;">One batch = 30 students</div>
+          <div class="batch-dots" id="batchDots"></div>
+          <div style="margin-top:12px;font-size:12px;color:var(--ink3);">● Active student &nbsp;○ Remaining capacity</div>
+        </div>
+        <div class="batch-info">
+          <h4>40 parallel batches required</h4>
+          <p>To cover all 1,200 students simultaneously, 40 classrooms/labs will be needed each day. Alternatively, batches can run in shifts — morning batches (e.g. Batch 1–20) and evening batches (Batch 21–40) — using 20 labs with two sittings per room per day.</p>
+          <div style="margin-top:14px;padding:12px 16px;background:var(--teal-light);border-radius:8px;border-left:3px solid var(--teal);">
+            <div style="font-size:12px;font-weight:600;color:var(--teal);margin-bottom:4px;">Recommended approach</div>
+            <div style="font-size:12px;color:var(--ink2);">20 labs × 2 sittings (morning + evening) × 30 students = 1,200 students/day</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="schedule-grid" style="margin-top:20px;">
+      <div class="schedule-card">
+        <div class="schedule-time-block morning"></div>
+        <div class="schedule-info">
+          <label>Morning Session</label>
+          <h4>10:00 AM – 12:00 PM</h4>
+          <p>Concept introduction + instructor-led live coding on the day's topic. Walkthrough of 2 in-class problems with explanation.</p>
+        </div>
+      </div>
+      <div class="schedule-card">
+        <div class="schedule-time-block evening"></div>
+        <div class="schedule-info">
+          <label>Evening Session</label>
+          <h4>1:00 PM – 3:00 PM</h4>
+          <p>Students attempt 2 in-class problems independently. Instructor provides hints and reviews solutions. Homework problems assigned at end.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-WEEK PLAN -->
+  <div class="section">
+    <div class="section-label">03 — Curriculum</div>
+    <h2 class="section-title">5-Week C Language Plan</h2>
+    <p class="section-body" style="margin-bottom:32px;">Each week targets a specific conceptual layer of C programming. Topics progress from foundational syntax to modular design with pointers. Every day includes in-class solved problems and post-class assignments taken from real competitive programming scenarios.</p>
+
+    <!-- Week navigation -->
+    <div class="week-nav">
+      <button class="week-btn active" onclick="showWeek(1,this)">Week 1</button>
+      <button class="week-btn" onclick="showWeek(2,this)">Week 2</button>
+      <button class="week-btn" onclick="showWeek(3,this)">Week 3</button>
+      <button class="week-btn" onclick="showWeek(4,this)">Week 4</button>
+      <button class="week-btn" onclick="showWeek(5,this)">Week 5</button>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="week-progress" id="weekProgress">
+      <div class="week-progress-step active"></div>
+      <div class="week-progress-step"></div>
+      <div class="week-progress-step"></div>
+      <div class="week-progress-step"></div>
+      <div class="week-progress-step"></div>
+    </div>
+
+    <!-- ======= WEEK 1 ======= -->
+    <div class="week-panel active" id="week-1">
+      <div class="week-header">
+        <div>
+          <div class="week-badge">WEEK 01 / 5</div>
+          <div class="week-title">Foundations: Syntax, Variables & Control Flow</div>
+          <div class="week-goal">Goal — Students can write, compile, and debug basic C programs and implement branching/looping logic.</div>
+        </div>
+        <div class="week-topics">
+          <span class="topic-tag">Data Types</span>
+          <span class="topic-tag">Operators</span>
+          <span class="topic-tag">if / switch</span>
+          <span class="topic-tag">Loops</span>
+          <span class="topic-tag">I/O</span>
+        </div>
+      </div>
+
+      <div class="day-grid">
+        <div class="day-card">
+          <div class="day-card-header">
+            <div class="day-dot morning"></div>
+            <h4>Day 1 — Morning</h4>
+            <span>10 AM–12 PM</span>
+          </div>
+          <div class="day-card-body">
+            <div class="topic-section">
+              <div class="topic-section-label">Topic</div>
+              <div class="topic-section-content">C basics: structure of a program, data types (int, float, char), printf/scanf, arithmetic operators.</div>
+            </div>
+            <div class="topic-section">
+              <div class="topic-section-label">Concept</div>
+              <div class="code-block">
+<span class="code-comment">// Sample: simple I/O</span><br>
+<span class="code-keyword">int</span> a, b;<br>
+<span class="code-fn">scanf</span>(<span class="code-string">"%d %d"</span>, &a, &b);<br>
+<span class="code-fn">printf</span>(<span class="code-string">"%d\n"</span>, a + b);
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-card-header">
+            <div class="day-dot evening"></div>
+            <h4>Day 1 — Evening</h4>
+            <span>1–3 PM</span>
+          </div>
+          <div class="day-card-body">
+            <div class="topic-section">
+              <div class="topic-section-label">Topic</div>
+              <div class="topic-section-content">Conditional statements: if-else, nested if, switch-case. Solving real-world decision problems.</div>
+            </div>
+            <div class="topic-section">
+              <div class="topic-section-label">Concept</div>
+              <div class="code-block">
+<span class="code-comment">// Grade classification</span><br>
+<span class="code-keyword">if</span> (marks >= 90)<br>
+  <span class="code-fn">printf</span>(<span class="code-string">"O"</span>);<br>
+<span class="code-keyword">else if</span> (marks >= 75)<br>
+  <span class="code-fn">printf</span>(<span class="code-string">"A"</span>);
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-class problems -->
+      <div class="problems-section">
+        <div class="problems-section-header">
+          <h4>📺 In-Class Problems — Week 1 (Solved by Instructor)</h4>
+          <span class="ps-badge in-class">Solved in Class</span>
+        </div>
+        <div class="problems-list">
+          <div class="problem-item">
+            <span class="problem-platform plat-hr">HackerRank</span>
+            <div class="problem-info">
+              <div class="problem-name">Hello World in C</div>
+              <div class="problem-desc">Introduce printf, program structure, compilation. First program every student runs live.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-hr">HackerRank</span>
+            <div class="problem-info">
+              <div class="problem-name">Sum and Difference of Two Numbers</div>
+              <div class="problem-desc">scanf for two integers, compute sum, difference, product, quotient. Covers all arithmetic operators.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-hr">HackerRank</span>
+            <div class="problem-info">
+              <div class="problem-name">Playing With Characters</div>
+              <div class="problem-desc">Read different data types with scanf; print with format specifiers. Scenario: student admission form data.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-lc">LeetCode</span>
+            <div class="problem-info">
+              <div class="problem-name">FizzBuzz (C implementation)</div>
+              <div class="problem-desc">Classic divisibility + branching. Scenario: a factory marks products divisible by 3 as "Fizz", by 5 as "Buzz".</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-cc">CodeChef</span>
+            <div class="problem-info">
+              <div class="problem-name">Electricity Bill (ATM scenario)</div>
+              <div class="problem-desc">Use if-else ladders to calculate electricity bill based on slab rates. Introduces conditional decision trees.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Days 2-5 compact -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 24px;margin-bottom:20px;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:14px;color:var(--ink);">Days 2–5 Topic Coverage</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;">
+          <div style="padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border-light);">
+            <div style="font-size:11px;color:var(--ink3);margin-bottom:4px;">Day 2 AM</div>
+            <div style="font-size:13px;font-weight:500;">for / while / do-while loops</div>
+            <div style="font-size:12px;color:var(--ink3);margin-top:2px;">Patterns, summation series</div>
+          </div>
+          <div style="padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border-light);">
+            <div style="font-size:11px;color:var(--ink3);margin-bottom:4px;">Day 2 PM</div>
+            <div style="font-size:13px;font-weight:500;">Nested loops + break/continue</div>
+            <div style="font-size:12px;color:var(--ink3);margin-top:2px;">Prime check, multiplication table</div>
+          </div>
+          <div style="padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border-light);">
+            <div style="font-size:11px;color:var(--ink3);margin-bottom:4px;">Day 3 AM</div>
+            <div style="font-size:13px;font-weight:500;">Switch-case + menu programs</div>
+            <div style="font-size:12px;color:var(--ink3);margin-top:2px;">Simple calculator scenario</div>
+          </div>
+          <div style="padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border-light);">
+            <div style="font-size:11px;color:var(--ink3);margin-bottom:4px;">Day 3–4 PM</div>
+            <div style="font-size:13px;font-weight:500;">Star/number pattern printing</div>
+            <div style="font-size:12px;color:var(--ink3);margin-top:2px;">Nested loops, pyramids, diamonds</div>
+          </div>
+          <div style="padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border-light);">
+            <div style="font-size:11px;color:var(--ink3);margin-bottom:4px;">Day 5</div>
+            <div style="font-size:13px;font-weight:500;">Week 1 mini-contest (30 min)</div>
+            <div style="font-size:12px;color:var(--ink3);margin-top:2px;">3 unseen problems, timed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Homework -->
+      <div class="problems-section">
+        <div class="problems-section-header">
+          <h4>📝 Post-Class Assignments — Week 1</h4>
+          <span class="ps-badge homework">Homework</span>
+        </div>
+        <div class="problems-list">
+          <div class="problem-item">
+            <span class="problem-platform plat-hr">HackerRank</span>
+            <div class="problem-info">
+              <div class="problem-name">Conditional Statements in C</div>
+              <div class="problem-desc">Students determine the type of triangle given 3 sides. Tests nested if-else mastery.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-cc">CodeChef</span>
+            <div class="problem-info">
+              <div class="problem-name">Reverse a Number</div>
+              <div class="problem-desc">Using a loop and modulus. Scenario: barcode reversal system in a warehouse app.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-cc">CodeChef</span>
+            <div class="problem-info">
+              <div class="problem-name">Factorial of Large Number (iterative)</div>
+              <div class="problem-desc">Loop-based factorial. Discuss overflow; use long long. Scenario: combinatorics in a board game.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-lc">LeetCode</span>
+            <div class="problem-info">
+              <div class="problem-name">Palindrome Number (loop-based, no strings)</div>
+              <div class="problem-desc">Reverse digits using loop and check equality. Scenario: ATM pin validation system.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= WEEK 2 ======= -->
+    <div class="week-panel" id="week-2">
+      <div class="week-header">
+        <div>
+          <div class="week-badge">WEEK 02 / 5</div>
+          <div class="week-title">Functions & Recursion</div>
+          <div class="week-goal">Goal — Students can write modular programs using user-defined functions and understand call stack & base case logic in recursion.</div>
+        </div>
+        <div class="week-topics">
+          <span class="topic-tag">Functions</span>
+          <span class="topic-tag">Return Types</span>
+          <span class="topic-tag">Recursion</span>
+          <span class="topic-tag">Call Stack</span>
+        </div>
+      </div>
+
+      <div class="day-grid">
+        <div class="day-card">
+          <div class="day-card-header">
+            <div class="day-dot morning"></div>
+            <h4>Day 1 — Morning</h4>
+            <span>10 AM–12 PM</span>
+          </div>
+          <div class="day-card-body">
+            <div class="topic-section">
+              <div class="topic-section-label">Topic</div>
+              <div class="topic-section-content">Defining functions, return types, parameters, local vs global variables, function prototypes.</div>
+            </div>
+            <div class="code-block">
+<span class="code-keyword">int</span> <span class="code-fn">add</span>(<span class="code-keyword">int</span> a, <span class="code-keyword">int</span> b) {<br>
+  <span class="code-keyword">return</span> a + b;<br>
+}<br>
+<span class="code-comment">// Scenario: bank interest calculator</span>
+            </div>
+          </div>
+        </div>
+        <div class="day-card">
+          <div class="day-card-header">
+            <div class="day-dot evening"></div>
+            <h4>Day 1–2 — Evening</h4>
+            <span>1–3 PM</span>
+          </div>
+          <div class="day-card-body">
+            <div class="topic-section">
+              <div class="topic-section-label">Topic</div>
+              <div class="topic-section-content">Recursion basics: base case, recursive case. Factorial, Fibonacci. Visualizing call stack on whiteboard.</div>
+            </div>
+            <div class="code-block">
+<span class="code-keyword">int</span> <span class="code-fn">fact</span>(<span class="code-keyword">int</span> n) {<br>
+  <span class="code-keyword">if</span> (n == 0) <span class="code-keyword">return</span> 1;<br>
+  <span class="code-keyword">return</span> n * <span class="code-fn">fact</span>(n - 1);<br>
+}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="problems-section">
+        <div class="problems-section-header">
+          <h4>📺 In-Class Problems — Week 2</h4>
+          <span class="ps-badge in-class">Solved in Class</span>
+        </div>
+        <div class="problems-list">
+          <div class="problem-item">
+            <span class="problem-platform plat-hr">HackerRank</span>
+            <div class="problem-info">
+              <div class="problem-name">Recursion: Fibonacci Numbers</div>
+              <div class="problem-desc">Recursive Fibonacci. Scenario: a rabbit breeding model from biology. Count generations recursively.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-cc">CodeChef</span>
+            <div class="problem-info">
+              <div class="problem-name">Power Function</div>
+              <div class="problem-desc">Implement x^n recursively. Scenario: computing compound interest rates in a finance app.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-lc">LeetCode</span>
+            <div class="problem-info">
+              <div class="problem-name">Climbing Stairs (#70)</div>
+              <div class="problem-desc">Classic DP/recursion entry point. Scenario: counting ways to climb stairs in a building fire-drill simulation.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-hr">HackerRank</span>
+            <div class="problem-info">
+              <div class="problem-name">Recursion: Davis' Staircase</div>
+              <div class="problem-desc">Memoized recursion. Scenario: counting delivery routes for a logistics company's staircase warehouse.</div>
+            </div>
+            <span class="diff-badge diff-med">Medium</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-cc">CodeChef</span>
+            <div class="problem-info">
+              <div class="problem-name">GCD using Euclidean Algorithm (recursive)</div>
+              <div class="problem-desc">Recursive GCD. Scenario: gear ratio simplification in a mechanical engineering app.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="problems-section">
+        <div class="problems-section-header">
+          <h4>📝 Post-Class Assignments — Week 2</h4>
+          <span class="ps-badge homework">Homework</span>
+        </div>
+        <div class="problems-list">
+          <div class="problem-item">
+            <span class="problem-platform plat-lc">LeetCode</span>
+            <div class="problem-info">
+              <div class="problem-name">Power of Two (#231)</div>
+              <div class="problem-desc">Recursive check if n is a power of 2. Scenario: checking memory allocation sizes in an OS simulator.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-cc">CodeChef</span>
+            <div class="problem-info">
+              <div class="problem-name">Sum of Digits (recursive)</div>
+              <div class="problem-desc">Recursively compute digit sum. Scenario: IFSC code digital root validation for a banking app.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-hr">HackerRank</span>
+            <div class="problem-info">
+              <div class="problem-name">Tower of Hanoi</div>
+              <div class="problem-desc">Classic recursion visualization. Instructor provides skeleton; students fill the recursive logic.</div>
+            </div>
+            <span class="diff-badge diff-med">Medium</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= WEEK 3 ======= -->
+    <div class="week-panel" id="week-3">
+      <div class="week-header">
+        <div>
+          <div class="week-badge">WEEK 03 / 5</div>
+          <div class="week-title">Arrays & Strings</div>
+          <div class="week-goal">Goal — Students can manipulate 1D/2D arrays and strings using standard library functions and custom logic.</div>
+        </div>
+        <div class="week-topics">
+          <span class="topic-tag">1D Arrays</span>
+          <span class="topic-tag">2D Arrays</span>
+          <span class="topic-tag">Strings</span>
+          <span class="topic-tag">string.h</span>
+          <span class="topic-tag">Searching</span>
+        </div>
+      </div>
+
+      <div class="day-grid">
+        <div class="day-card">
+          <div class="day-card-header">
+            <div class="day-dot morning"></div>
+            <h4>Days 1–2 — Morning</h4>
+            <span>10 AM–12 PM</span>
+          </div>
+          <div class="day-card-body">
+            <div class="topic-section">
+              <div class="topic-section-label">Topic</div>
+              <div class="topic-section-content">1D arrays: declaration, traversal, insertion, deletion. Sorting (Bubble sort). Linear search. Array as function argument.</div>
+            </div>
+            <div class="code-block">
+<span class="code-keyword">int</span> arr[5] = {3,1,4,1,5};<br>
+<span class="code-comment">// Bubble sort scenario:</span><br>
+<span class="code-comment">// rank students by score</span>
+            </div>
+          </div>
+        </div>
+        <div class="day-card">
+          <div class="day-card-header">
+            <div class="day-dot evening"></div>
+            <h4>Days 2–3 — Evening</h4>
+            <span>1–3 PM</span>
+          </div>
+          <div class="day-card-body">
+            <div class="topic-section">
+              <div class="topic-section-label">Topic</div>
+              <div class="topic-section-content">Strings: gets/puts, strlen, strcpy, strcat, strcmp, strchr. Character array vs string literal. Palindrome check.</div>
+            </div>
+            <div class="code-block">
+<span class="code-fn">strcpy</span>(dest, src);<br>
+<span class="code-fn">strcat</span>(dest, src);<br>
+<span class="code-comment">// Scenario: username validator</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="problems-section">
+        <div class="problems-section-header">
+          <h4>📺 In-Class Problems — Week 3</h4>
+          <span class="ps-badge in-class">Solved in Class</span>
+        </div>
+        <div class="problems-list">
+          <div class="problem-item">
+            <span class="problem-platform plat-lc">LeetCode</span>
+            <div class="problem-info">
+              <div class="problem-name">Two Sum (#1)</div>
+              <div class="problem-desc">Array traversal + logic. Scenario: a cashier needs to find two items whose prices sum to a target amount.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-lc">LeetCode</span>
+            <div class="problem-info">
+              <div class="problem-name">Best Time to Buy and Sell Stock (#121)</div>
+              <div class="problem-desc">Array min tracking. Scenario: stock market app — find max single-day profit from price history array.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-hr">HackerRank</span>
+            <div class="problem-info">
+              <div class="problem-name">Arrays: Left Rotation</div>
+              <div class="problem-desc">Rotate array by d positions. Scenario: shift items in a circular conveyor belt simulation.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-lc">LeetCode</span>
+            <div class="problem-info">
+              <div class="problem-name">Valid Palindrome (#125)</div>
+              <div class="problem-desc">String palindrome check. Scenario: a security system checks if a PIN phrase reads the same both ways.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-cc">CodeChef</span>
+            <div class="problem-info">
+              <div class="problem-name">Matrix Multiplication (2D arrays)</div>
+              <div class="problem-desc">Multiply two N×N matrices. Scenario: image transformation in a basic photo editor program.</div>
+            </div>
+            <span class="diff-badge diff-med">Medium</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="problems-section">
+        <div class="problems-section-header">
+          <h4>📝 Post-Class Assignments — Week 3</h4>
+          <span class="ps-badge homework">Homework</span>
+        </div>
+        <div class="problems-list">
+          <div class="problem-item">
+            <span class="problem-platform plat-lc">LeetCode</span>
+            <div class="problem-info">
+              <div class="problem-name">Missing Number (#268)</div>
+              <div class="problem-desc">Find missing element in 0..n array. Scenario: tracking missing roll numbers in an attendance system.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-hr">HackerRank</span>
+            <div class="problem-info">
+              <div class="problem-name">Strings: Making Anagrams</div>
+              <div class="problem-desc">Count deletions to make two strings anagrams. Scenario: spell-checking module for a text editor.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-cc">CodeChef</span>
+            <div class="problem-info">
+              <div class="problem-name">Largest Element in Each Row</div>
+              <div class="problem-desc">2D array traversal. Scenario: a teacher finding top scorer in each section across a matrix of marks.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-lc">LeetCode</span>
+            <div class="problem-info">
+              <div class="problem-name">Reverse String (#344)</div>
+              <div class="problem-desc">In-place reversal using two pointers. Scenario: reversing a message for a cipher encoding app.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= WEEK 4 ======= -->
+    <div class="week-panel" id="week-4">
+      <div class="week-header">
+        <div>
+          <div class="week-badge">WEEK 04 / 5</div>
+          <div class="week-title">Pointers & Structures</div>
+          <div class="week-goal">Goal — Students understand pointer arithmetic, pass-by-reference, dynamic memory, and organize data using structs.</div>
+        </div>
+        <div class="week-topics">
+          <span class="topic-tag">Pointers</span>
+          <span class="topic-tag">Pointer Arithmetic</span>
+          <span class="topic-tag">malloc / free</span>
+          <span class="topic-tag">struct</span>
+        </div>
+      </div>
+
+      <div class="day-grid">
+        <div class="day-card">
+          <div class="day-card-header">
+            <div class="day-dot morning"></div>
+            <h4>Days 1–2 — Morning</h4>
+            <span>10 AM–12 PM</span>
+          </div>
+          <div class="day-card-body">
+            <div class="topic-section">
+              <div class="topic-section-label">Topic</div>
+              <div class="topic-section-content">Pointer declaration, dereferencing, address-of operator, pointer to array, pointers as function arguments (swap).</div>
+            </div>
+            <div class="code-block">
+<span class="code-keyword">int</span> x = 10;<br>
+<span class="code-keyword">int</span> *p = &x;<br>
+<span class="code-fn">printf</span>(<span class="code-string">"%d"</span>, *p);<br>
+<span class="code-comment">// Scenario: swap via pointers</span>
+            </div>
+          </div>
+        </div>
+        <div class="day-card">
+          <div class="day-card-header">
+            <div class="day-dot evening"></div>
+            <h4>Days 3–4 — Evening</h4>
+            <span>1–3 PM</span>
+          </div>
+          <div class="day-card-body">
+            <div class="topic-section">
+              <div class="topic-section-label">Topic</div>
+              <div class="topic-section-content">Structures: definition, member access (dot & arrow), array of structs, struct as function argument, typedef.</div>
+            </div>
+            <div class="code-block">
+<span class="code-keyword">struct</span> Student {<br>
+  <span class="code-keyword">char</span> name[30];<br>
+  <span class="code-keyword">int</span> roll, marks;<br>
+};<br>
+<span class="code-comment">// Scenario: student record system</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="problems-section">
+        <div class="problems-section-header">
+          <h4>📺 In-Class Problems — Week 4</h4>
+          <span class="ps-badge in-class">Solved in Class</span>
+        </div>
+        <div class="problems-list">
+          <div class="problem-item">
+            <span class="problem-platform plat-hr">HackerRank</span>
+            <div class="problem-info">
+              <div class="problem-name">Pointer in C (HackerRank)</div>
+              <div class="problem-desc">Read integer, find sum and difference via pointer arithmetic. Scenario: sensor reading adjustment system.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-cc">CodeChef</span>
+            <div class="problem-info">
+              <div class="problem-name">Swap Without Temp (pointers)</div>
+              <div class="problem-desc">Swap two variables using pointer parameters. Scenario: sort two competing player scores in a game.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-hr">HackerRank</span>
+            <div class="problem-info">
+              <div class="problem-name">Struct in C — Students (HackerRank)</div>
+              <div class="problem-desc">Define student struct, input N records, print sorted. Scenario: college hostel room allocation system.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-cc">CodeChef</span>
+            <div class="problem-info">
+              <div class="problem-name">Dynamic Array using malloc</div>
+              <div class="problem-desc">Allocate array at runtime using malloc, fill, and free. Scenario: e-commerce cart with variable items.</div>
+            </div>
+            <span class="diff-badge diff-med">Medium</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-lc">LeetCode</span>
+            <div class="problem-info">
+              <div class="problem-name">Reverse Linked List concept (via pointer chaining in C)</div>
+              <div class="problem-desc">Manual node struct + pointer traversal (no stdlib). Scenario: undo operation in a text editor.</div>
+            </div>
+            <span class="diff-badge diff-med">Medium</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="problems-section">
+        <div class="problems-section-header">
+          <h4>📝 Post-Class Assignments — Week 4</h4>
+          <span class="ps-badge homework">Homework</span>
+        </div>
+        <div class="problems-list">
+          <div class="problem-item">
+            <span class="problem-platform plat-cc">CodeChef</span>
+            <div class="problem-info">
+              <div class="problem-name">Struct: Library Book Record System</div>
+              <div class="problem-desc">Array of structs: Book{title, author, price}. Search by author name. Scenario: library management mini-app.</div>
+            </div>
+            <span class="diff-badge diff-med">Medium</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-hr">HackerRank</span>
+            <div class="problem-info">
+              <div class="problem-name">Sorting Structs by Field</div>
+              <div class="problem-desc">Sort array of structs by a numeric field. Scenario: leaderboard ranking for an online quiz platform.</div>
+            </div>
+            <span class="diff-badge diff-med">Medium</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-lc">LeetCode</span>
+            <div class="problem-info">
+              <div class="problem-name">Find the Duplicate Number (#287 via pointers)</div>
+              <div class="problem-desc">Floyd's cycle detection using pointer analogy. Scenario: duplicate entry detection in a voter registration system.</div>
+            </div>
+            <span class="diff-badge diff-med">Medium</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= WEEK 5 ======= -->
+    <div class="week-panel" id="week-5">
+      <div class="week-header">
+        <div>
+          <div class="week-badge">WEEK 05 / 5</div>
+          <div class="week-title">File Handling & Consolidation</div>
+          <div class="week-goal">Goal — Students can perform file I/O in C and consolidate all 5 weeks into a mini-project. End-of-program re-assessment held on Day 5.</div>
+        </div>
+        <div class="week-topics">
+          <span class="topic-tag">File I/O</span>
+          <span class="topic-tag">fopen/fclose</span>
+          <span class="topic-tag">fprintf/fscanf</span>
+          <span class="topic-tag">Mini Project</span>
+          <span class="topic-tag">Re-Assessment</span>
+        </div>
+      </div>
+
+      <div class="day-grid">
+        <div class="day-card">
+          <div class="day-card-header">
+            <div class="day-dot morning"></div>
+            <h4>Days 1–2 — Morning</h4>
+            <span>10 AM–12 PM</span>
+          </div>
+          <div class="day-card-body">
+            <div class="topic-section">
+              <div class="topic-section-label">Topic</div>
+              <div class="topic-section-content">File handling: fopen, fclose, fread, fwrite, fprintf, fscanf, fseek. Text vs binary files. Error handling with errno.</div>
+            </div>
+            <div class="code-block">
+FILE *fp = <span class="code-fn">fopen</span>(<span class="code-string">"data.txt"</span>, <span class="code-string">"r"</span>);<br>
+<span class="code-keyword">if</span> (!fp) { <span class="code-fn">perror</span>(<span class="code-string">"Error"</span>); }<br>
+<span class="code-fn">fscanf</span>(fp, <span class="code-string">"%d"</span>, &n);<br>
+<span class="code-fn">fclose</span>(fp);
+            </div>
+          </div>
+        </div>
+        <div class="day-card">
+          <div class="day-card-header">
+            <div class="day-dot evening"></div>
+            <h4>Days 3–4 — Mini Project</h4>
+            <span>1–3 PM</span>
+          </div>
+          <div class="day-card-body">
+            <div class="topic-section">
+              <div class="topic-section-label">Project (choose one)</div>
+              <div class="topic-section-content">
+                <strong>Option A:</strong> Student Mark Sheet — Read from CSV, compute average, write results to file.<br><br>
+                <strong>Option B:</strong> Contact Book — struct array + file persistence using binary I/O.<br><br>
+                <strong>Option C:</strong> Bank Account System — Transactions stored to file, read back on startup.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="problems-section">
+        <div class="problems-section-header">
+          <h4>📺 In-Class Problems — Week 5</h4>
+          <span class="ps-badge in-class">Solved in Class</span>
+        </div>
+        <div class="problems-list">
+          <div class="problem-item">
+            <span class="problem-platform plat-cc">CodeChef</span>
+            <div class="problem-info">
+              <div class="problem-name">Word Count in a File</div>
+              <div class="problem-desc">Open a text file, count words separated by whitespace. Scenario: plagiarism detection pre-processing step.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-hr">HackerRank</span>
+            <div class="problem-info">
+              <div class="problem-name">Temperature Logger (struct + file)</div>
+              <div class="problem-desc">Append sensor readings to a binary file, read and display stats. Scenario: IoT temperature monitoring system.</div>
+            </div>
+            <span class="diff-badge diff-med">Medium</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-lc">LeetCode</span>
+            <div class="problem-info">
+              <div class="problem-name">Median of Two Sorted Arrays (concept only)</div>
+              <div class="problem-desc">Solve simpler version: merge two sorted files line by line and find median. Scenario: merging exam result files.</div>
+            </div>
+            <span class="diff-badge diff-med">Medium</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-cc">CodeChef</span>
+            <div class="problem-info">
+              <div class="problem-name">Inventory Management System</div>
+              <div class="problem-desc">CRUD on a product file using struct + fprintf/fscanf. Scenario: small shop inventory tracker in C.</div>
+            </div>
+            <span class="diff-badge diff-med">Medium</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-hr">HackerRank</span>
+            <div class="problem-info">
+              <div class="problem-name">Consolidation Challenge (all topics)</div>
+              <div class="problem-desc">90-min timed problem set: 5 problems spanning loops, recursion, arrays, pointers, and file I/O.</div>
+            </div>
+            <span class="diff-badge diff-hard">Contest</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="problems-section">
+        <div class="problems-section-header">
+          <h4>📝 Post-Class Assignments — Week 5</h4>
+          <span class="ps-badge homework">Homework</span>
+        </div>
+        <div class="problems-list">
+          <div class="problem-item">
+            <span class="problem-platform plat-cc">CodeChef</span>
+            <div class="problem-info">
+              <div class="problem-name">Copy File with Line Numbers</div>
+              <div class="problem-desc">Read a file, add line numbers, write to output file. Scenario: code editor "gutter" feature prototype.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-lc">LeetCode</span>
+            <div class="problem-info">
+              <div class="problem-name">Design Parking System (#1603 adapted)</div>
+              <div class="problem-desc">Persist parking slot state to file. Scenario: multi-floor parking lot management system in C.</div>
+            </div>
+            <span class="diff-badge diff-easy">Easy</span>
+          </div>
+          <div class="problem-item">
+            <span class="problem-platform plat-hr">HackerRank</span>
+            <div class="problem-info">
+              <div class="problem-name">Final Re-Assessment Prep Problem Set</div>
+              <div class="problem-desc">8 curated problems covering all 5 weeks. Student self-evaluates with printed rubric before the Day 5 test.</div>
+            </div>
+            <span class="diff-badge diff-med">Mixed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPECTED OUTCOMES -->
+  <div class="section">
+    <div class="section-label">04 — Outcomes</div>
+    <h2 class="section-title">Expected Learning Outcomes</h2>
+    <p class="section-body">By the end of the 5-week program, students should demonstrate marked improvement in their ability to think algorithmically, write clean C code, and solve scenario-based problems independently under timed conditions.</p>
+    <div class="outcome-grid">
+      <div class="outcome-card">
+        <div class="outcome-num">250+</div>
+        <div class="outcome-label">Problems solved per student across 5 weeks (in-class + homework)</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">10</div>
+        <div class="outcome-label">Weekly mini-contests (2 per week) for timed practice</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">5</div>
+        <div class="outcome-label">Core C topics mastered: syntax → functions → arrays → pointers → files</div>
+      </div>
+      <div class="outcome-card">
+        <div class="outcome-num">1</div>
+        <div class="outcome-label">Mini-project per student integrating all weeks' concepts</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASSESSMENT -->
+  <div class="section">
+    <div class="section-label">05 — Assessment</div>
+    <h2 class="section-title">Evaluation Framework</h2>
+    <p class="section-body">Assessment is continuous and low-stakes throughout, with a formal re-test at Week 5 Day 5.</p>
+    <div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;border-left:3px solid var(--teal);">
+        <div style="font-size:12px;color:var(--ink3);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px;">Weekly</div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:6px;">Mini-Contest (Fridays)</div>
+        <div style="font-size:13px;color:var(--ink3);">3 timed problems in 30 minutes. Graded on correctness + partial credit for logic.</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;border-left:3px solid var(--accent2);">
+        <div style="font-size:12px;color:var(--ink3);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px;">Daily</div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:6px;">Homework Submission</div>
+        <div style="font-size:13px;color:var(--ink3);">3–4 problems per evening. Auto-checked via HackerRank/CodeChef submission or manual review.</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;border-left:3px solid var(--accent);">
+        <div style="font-size:12px;color:var(--ink3);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px;">Week 5</div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:6px;">Final Re-Assessment</div>
+        <div style="font-size:13px;color:var(--ink3);">90-minute test: 5 problems (Easy×2, Medium×2, Hard×1). Replaces original failing score if higher.</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;border-left:3px solid var(--ink3);">
+        <div style="font-size:12px;color:var(--ink3);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px;">Project</div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:6px;">Mini-Project (Week 5)</div>
+        <div style="font-size:13px;color:var(--ink3);">Functional C program integrating arrays, pointers, structs, and file I/O. Demonstrated to instructor.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESOURCE REQUIREMENTS -->
+  <div class="section">
+    <div class="section-label">06 — Resources</div>
+    <h2 class="section-title">Infrastructure & Faculty Requirements</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px;">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
+        <div style="font-size:14px;font-weight:600;margin-bottom:14px;">🖥️ Infrastructure</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+          <li style="font-size:13px;color:var(--ink2);display:flex;gap:8px;"><span style="color:var(--teal);font-weight:600;">✓</span> 20 computer labs (30 PCs each)</li>
+          <li style="font-size:13px;color:var(--ink2);display:flex;gap:8px;"><span style="color:var(--teal);font-weight:600;">✓</span> GCC compiler pre-installed (all systems)</li>
+          <li style="font-size:13px;color:var(--ink2);display:flex;gap:8px;"><span style="color:var(--teal);font-weight:600;">✓</span> Internet access for CodeChef/HackerRank</li>
+          <li style="font-size:13px;color:var(--ink2);display:flex;gap:8px;"><span style="color:var(--teal);font-weight:600;">✓</span> Projector + whiteboard in each lab</li>
+          <li style="font-size:13px;color:var(--ink2);display:flex;gap:8px;"><span style="color:var(--teal);font-weight:600;">✓</span> Code::Blocks or VS Code IDE</li>
+        </ul>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
+        <div style="font-size:14px;font-weight:600;margin-bottom:14px;">👨‍🏫 Faculty & Staffing</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+          <li style="font-size:13px;color:var(--ink2);display:flex;gap:8px;"><span style="color:var(--teal);font-weight:600;">✓</span> 1 instructor per batch (×40 batches)</li>
+          <li style="font-size:13px;color:var(--ink2);display:flex;gap:8px;"><span style="color:var(--teal);font-weight:600;">✓</span> 1 lab assistant per batch for live support</li>
+          <li style="font-size:13px;color:var(--ink2);display:flex;gap:8px;"><span style="color:var(--teal);font-weight:600;">✓</span> CSE faculty + senior BTech TAs eligible</li>
+          <li style="font-size:13px;color:var(--ink2);display:flex;gap:8px;"><span style="color:var(--teal);font-weight:600;">✓</span> Weekly faculty sync for curriculum alignment</li>
+          <li style="font-size:13px;color:var(--ink2);display:flex;gap:8px;"><span style="color:var(--teal);font-weight:600;">✓</span> Problem sheet distributed digitally each Monday</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div>
+    <strong>Preparatory Programming Classes — BTech CSE</strong><br>
+    5-Week C Language Intervention Program
+  </div>
+  <div style="text-align:right;">
+    Prepared for Academic Review · 2025–26<br>
+    Department of Computer Science & Engineering
+  </div>
+</div>
+
+<script>
+  // Batch dots
+  const dotContainer = document.getElementById('batchDots');
+  for (let i = 0; i < 30; i++) {
+    const d = document.createElement('div');
+    d.className = 'batch-dot';
+    dotContainer.appendChild(d);
+  }
+
+  // Week switcher
+  function showWeek(n, btn) {
+    document.querySelectorAll('.week-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.week-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('week-' + n).classList.add('active');
+    btn.classList.add('active');
+
+    const steps = document.querySelectorAll('.week-progress-step');
+    steps.forEach((s, i) => {
+      s.classList.remove('done', 'active');
+      if (i < n - 1) s.classList.add('done');
+      else if (i === n - 1) s.classList.add('active');
+    });
+  }
+</script>
+</body>
+</html>
